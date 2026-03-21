@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Verify OTP</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gradient-to-r from-purple-200 via-pink-200 to-blue-200">
+
+<!-- 🔔 TOAST MESSAGES -->
+<div class="position-fixed top-0 end-0 p-3" style="z-index: 9999">
+
+    {% if messages %}
+        {% for message in messages %}
+        
+        <div class="toast align-items-center text-white 
+            {% if message.tags == 'error' %} bg-danger
+            {% elif message.tags == 'success' %} bg-success
+            {% elif message.tags == 'warning' %} bg-warning text-dark
+            {% else %} bg-primary
+            {% endif %}
+            border-0 mb-2" role="alert">
+
+            <div class="d-flex">
+                <div class="toast-body">
+                    {{ message }}
+                </div>
+
+                <button type="button"
+                        class="btn-close btn-close-white me-2 m-auto"
+                        data-bs-dismiss="toast">
+                </button>
+            </div>
+
+        </div>
+
+        {% endfor %}
+    {% endif %}
+
+</div>
+
+<!-- 🧾 CARD -->
+<div class="container min-vh-100 d-flex justify-content-center align-items-center">
+
+<div class="card shadow-lg border-0 rounded-4 p-5 text-center w-100 backdrop-blur bg-white/80" style="max-width:420px">
+
+<h2 class="font-bold text-2xl mb-3 text-purple-700">
+📧 Email Verification
+</h2>
+
+<p class="text-gray-600 mb-4">
+Enter the OTP sent to your email
+</p>
+
+<form method="POST">
+{% csrf_token %}
+
+<input
+type="text"
+name="otp"
+maxlength="6"
+placeholder="••••••"
+class="form-control text-center p-3 mb-4 rounded-3 text-lg tracking-widest fw-bold border-2 border-purple-300 focus:border-purple-500"
+required
+>
+
+<button class="btn btn-primary w-100 py-2 rounded-3 fw-semibold">
+Verify OTP
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+{% load static %}
+<script src="{% static 'script.js' %}">
+
+</script>
+
+</body>
+</html>

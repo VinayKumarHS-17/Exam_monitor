@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Online Exam</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+.option-card {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+
+
+.option-selected {
+    background-color: #0d6efd !important;
+    color: white !important;
+    border-color: #0d6efd !important;
+    font-size: 1.05em;
+}
+</style>
+
+</head>
+
+<body class="bg-gray-100">
+
+<!-- STICKY HEADER -->
+<div class="sticky-top bg-white shadow-sm">
+
+    <!-- CHEAT WARNING -->
+    <div id="cheat-warning" class="alert alert-warning text-center fw-bold m-0" style="display:none;">
+        ⚠️ Warning: 0 / 2 cheating attempts
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-light bg-white">
+
+        <div class="container d-flex justify-content-between align-items-center">
+
+            <!-- LEFT -->
+            <h4 class="fw-bold text-primary fs-4 m-0">
+                Online Examination
+            </h4>
+
+            <!-- CENTER (USER) -->
+            <div class="fw-bold text-dark fs-3">
+                👤 {{ request.user.username }}
+            </div>
+
+            <!-- RIGHT (TIMER) -->
+            <div id="timer" class="text-danger fw-bold fs-3">
+                Time: 30:00
+            </div>
+
+        </div>
+
+    </nav>
+
+</div>
+
+
+<div class="container mt-4">
+
+<form method="POST" action="/submit/">
+{% csrf_token %}
+
+{% for q in questions %}
+
+<div class="card shadow-sm mb-4 border-0 m-3">
+<div class="card-body">
+
+<h5 class="fw-semibold mb-3">
+<span class="text-primary fw-bold fs-4">{{forloop.counter}}.</span>
+<span class="fw-bold fs-4">{{q.question}}</span>
+</h5>
+
+<div class="row">
+
+<!-- OPTION A -->
+<div class="col-md-6 mb-3">
+<div class="option-card border rounded p-3"
+     onclick="selectOption(this, '{{q.id}}', 'A')">
+
+<input type="radio" name="{{q.id}}" value="A" hidden>
+
+<strong>A.</strong> {{q.option_a}}
+
+</div>
+</div>
+
+<!-- OPTION B -->
+<div class="col-md-6 mb-3">
+<div class="option-card border rounded p-3"
+     onclick="selectOption(this, '{{q.id}}', 'B')">
+
+<input type="radio" name="{{q.id}}" value="B" hidden>
+
+<strong>B.</strong> {{q.option_b}}
+
+</div>
+</div>
+
+<!-- OPTION C -->
+<div class="col-md-6 mb-3">
+<div class="option-card border rounded p-3"
+     onclick="selectOption(this, '{{q.id}}', 'C')">
+
+<input type="radio" name="{{q.id}}" value="C" hidden>
+
+<strong>C.</strong> {{q.option_c}}
+
+</div>
+</div>
+
+<!-- OPTION D -->
+<div class="col-md-6 mb-3">
+<div class="option-card border rounded p-3"
+     onclick="selectOption(this, '{{q.id}}', 'D')">
+
+<input type="radio" name="{{q.id}}" value="D" hidden>
+
+<strong>D.</strong> {{q.option_d}}
+
+</div>
+</div>
+
+</div>
+
+</div>
+</div>
+
+{% endfor %}
+
+<!-- Submit -->
+<div class="text-center mb-5">
+   
+    <button type="button" onclick="submitExam()" class="btn btn-success px-5 py-2 fs-5 fw-bold">
+        Submit Exam
+    </button>
+    
+</div>
+
+</form>
+</div>
+
+
+
+{% load static %}
+<script src="{% static 'script.js' %}">
+
+</script>
+
+
+
+</body>
+</html>

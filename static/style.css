@@ -1,0 +1,52 @@
+body{
+font-family:Arial;
+background:#f4f6f9;
+}
+
+.card{
+width:350px;
+margin:120px auto;
+padding:30px;
+background:white;
+border-radius:10px;
+text-align:center;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+input{
+padding:10px;
+width:90%;
+margin:10px;
+}
+
+button{
+background:#4CAF50;
+color:white;
+padding:10px 20px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.exam-container{
+width:800px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+.question{
+margin-bottom:20px;
+}
+
+#timer{
+color:red;
+font-size:20px;
+float:right;
+}
+
+.submit-btn{
+background:#007BFF;
+}
