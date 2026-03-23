@@ -317,14 +317,17 @@ def submit(request):
             defaults={"score": score}
         )
 
+        # ✅ CLEAR SESSION QUESTIONS
+        request.session.pop("questions", None)
+
         return render(request, "result.html", {
             "score": score,
             "total": total,
             "user": request.user
         })
-        
-     # ✅ HANDLE GET REQUEST
+
     return redirect("exam")
+
 
 
 from django.contrib.auth import logout
@@ -338,169 +341,170 @@ def user_logout(request):
         
 #multiple questions upload with answer key like (A,B,C,D) like this using for loop and save to database 20 questions using admin panel
 
-# questions=[
-#     {
-#         "question":"What is the capital of France?",
-#         "option_a":"Berlin",
-#         "option_b":"Madrid",
-#         "option_c":"Paris",
-#         "option_d":"Rome",
-#         "correct":"C"
-#     },
-#     {
-#         "question":"Which planet is known as the Red Planet?",
-#         "option_a":"Earth",
-#         "option_b":"Mars",
-#         "option_c":"Jupiter",
-#         "option_d":"Saturn",
-#         "correct":"B"
-#     },
-#     {
-#         "question":"What is the largest mammal?",
-#         "option_a":"Elephant",
-#         "option_b":"Blue Whale",
-#         "option_c":"Giraffe",
-#         "option_d":"Hippopotamus",
-#         "correct":"B"
-#     },
-#     {
-#         "question":"Who wrote 'Romeo and Juliet'?",
-#         "option_a":"William Shakespeare",
-#         "option_b":"Charles Dickens",
-#         "option_c":"Jane Austen",
-#         "option_d":"Mark Twain",
-#         "correct":"A"
-#     },
-#     {
-#         "question":"What is the chemical symbol for water?",
-#         "option_a":"O2",
-#         "option_b":"H2O",
-#         "option_c":"CO2",
-#         "option_d":"NaCl",
-#         "correct":"B"
-#     },
-#     {
-#         "question":"Which country is known as the Land of the Rising Sun?",
-#         "option_a":"China",
-#         "option_b":"Japan",
-#         "option_c":"South Korea",
-#         "option_d":"Thailand",
-#         "correct":"B"
-#     },
-#     {
-#         "question":"What is the smallest prime number?",
-#         "option_a":"0",
-#         "option_b":"1",
-#         "option_c":"2",
-#         "option_d":"3",
-#         "correct":"C"
-#     },
-#     {
-#         "question":"Who painted the Mona Lisa?",
-#         "option_a":"Leonardo da Vinci",
-#         "option_b":"Pablo Picasso",
-#         "option_c":"Vincent van Gogh",
-#         "option_d":"Claude Monet",
-#         "correct":"A"
-#     },
-#     {
-#         "question":"What is the largest ocean on Earth?",
-#         "option_a":"Atlantic Ocean",
-#         "option_b":"Indian Ocean",
-#         "option_c":"Arctic Ocean",
-#         "option_d":"Pacific Ocean",
-#         "correct":"D"
-#     },
-#     {
-#         "question":"Which gas do plants absorb from the atmosphere?",
-#         "option_a":"Oxygen",
-#         "option_b":"Carbon Dioxide",
-#         "option_c":"Nitrogen",
-#         "option_d":"Hydrogen",
-#         "correct":"B"
-#     },
-#     {
-#     "question":"Who is the author of 'Harry Potter' series?",
-#         "option_a":"J.K. Rowling",  
-#         "option_b":"J.R.R. Tolkien",
-#         "option_c":"George R.R. Martin",
-#         "option_d":"C.S. Lewis",
-#         "correct":"A"
-#     },
-#     {
-#         "question":"What is the largest planet in our solar system?",
-#         "option_a":"Earth",
-#         "option_b":"Jupiter",
-#         "option_c":"Saturn",
-#         "option_d":"Neptune",
-#         "correct":"B"
-#     },
-#     {
-#         "question":"Which element has the chemical symbol 'Fe'?",
-#         "option_a":"Gold",
-#         "option_b":"Iron",
-#         "option_c":"Silver",
-#         "option_d":"Copper",
-#         "correct":"B"
-#     },
-#     {
-#         "question":"Who is known as the Father of Computers?",
-#         "option_a":"Alan Turing",
-#         "option_b":"Charles Babbage",
-#         "option_c":"Bill Gates",
-#         "option_d":"Steve Jobs",
-#         "correct":"B"
-#     },
-#     {
-#         "question":"What is the capital city of Australia?",
-#         "option_a":"Sydney",
-#         "option_b":"Melbourne",
-#         "option_c":"Canberra",
-#         "option_d":"Brisbane",
-#         "correct":"C"
-#     },
-#     {
-#         "question":"Which organ in the human body is responsible for pumping blood?",
-#         "option_a":"Liver",
-#         "option_b":"Brain",
-#         "option_c":"Heart",
-#         "option_d":"Lungs",
-#         "correct":"C"
-#     },
-#     {
-#         "question":"Who discovered penicillin?",
-#         "option_a":"Marie Curie",
-#         "option_b":"Alexander Fleming",
-#         "option_c":"Louis Pasteur",
-#         "option_d":"Isaac Newton",
-#         "correct":"B"
-#     },
-#     {
-#         "question":"What is the largest desert in the world?",
-#         "option_a":"Sahara Desert",
-#         "option_b":"Gobi Desert",
-#         "option_c":"Kalahari Desert",
-#         "option_d":"Antarctic Desert",
-#         "correct":"D"
-#     },
-#     {
-#         "question":"Which country is famous for the Eiffel Tower?",
-#         "option_a":"Italy",
-#         "option_b":"France",
-#         "option_c":"Spain",
-#         "option_d":"Germany",
-#         "correct":"B"
-#     },
-#     {
-#         "question":"What is the chemical symbol for gold?",
-#         "option_a":"Ag",
-#         "option_b":"Au",
-#         "option_c":"Gd",
-#         "option_d":"Go",
-#         "correct":"B"
-#     },    
-# ]
+# questions = [
 
+#     {
+#         "question": "Choose the word closest in meaning to 'Resilient.'",
+#         "option_a": "Weak",
+#         "option_b": "Fragile",
+#         "option_c": "Adaptable",
+#         "option_d": "Rigid",
+#         "correct": "C"
+#     },
+#     {
+#         "question": "Which organization releases the World Economic Outlook?",
+#         "option_a": "World Bank",
+#         "option_b": "IMF",
+#         "option_c": "WTO",
+#         "option_d": "UNDP",
+#         "correct": "B"
+#     },
+#     {
+#         "question": "The Union Budget 2026–27 of India emphasized which vision for national development?",
+#         "option_a": "Digital India 2030",
+#         "option_b": "Make in India 2.0",
+#         "option_c": "Viksit Bharat",
+#         "option_d": "Skill India",
+#         "correct": "C"
+#     },
+#     {
+#         "question": "Which company developed ChatGPT?",
+#         "option_a": "Google",
+#         "option_b": "Meta",
+#         "option_c": "OpenAI",
+#         "option_d": "Microsoft",
+#         "correct": "C"
+#     },
+#     {
+#         "question": "Which country recently joined the BRICS group in the expansion phase?",
+#         "option_a": "Saudi Arabia",
+#         "option_b": "Spain",
+#         "option_c": "Italy",
+#         "option_d": "Canada",
+#         "correct": "A"
+#     },
+#     {
+#         "question": "Choose the correct meaning of the idiom 'Burn the midnight oil.'",
+#         "option_a": "Waste electricity",
+#         "option_b": "Work late into the night",
+#         "option_c": "Sleep early",
+#         "option_d": "Start a fire",
+#         "correct": "B"
+#     },
+#     {
+#         "question": "Choose the correct meaning of 'Procrastinate.'",
+#         "option_a": "Delay tasks",
+#         "option_b": "Complete quickly",
+#         "option_c": "Plan carefully",
+#         "option_d": "Work efficiently",
+#         "correct": "A"
+#     },
+#     {
+#         "question": "Identify the correctly spelled word.",
+#         "option_a": "Perserverance",
+#         "option_b": "Perseverence",
+#         "option_c": "Perseverance",
+#         "option_d": "Persevarance",
+#         "correct": "C"
+#     },
+#     {
+#         "question": "Identify the part of speech of the word 'Quickly'.",
+#         "option_a": "Adjective",
+#         "option_b": "Verb",
+#         "option_c": "Adverb",
+#         "option_d": "Noun",
+#         "correct": "C"
+#     },
+#     {
+#         "question": "A sum of ₹5000 amounts to ₹6050 in 2 years at compound interest. The rate of interest is:",
+#         "option_a": "8%",
+#         "option_b": "10%",
+#         "option_c": "12%",
+#         "option_d": "15%",
+#         "correct": "B"
+#     },
+#     {
+#         "question": "A train 150 m long crosses a pole in 10 seconds. Its speed is:",
+#         "option_a": "45 km/h",
+#         "option_b": "54 km/h",
+#         "option_c": "60 km/h",
+#         "option_d": "72 km/h",
+#         "correct": "B"
+#     },
+#     {
+#         "question": "The probability of getting a head when tossing a fair coin three times is:",
+#         "option_a": "1/2",
+#         "option_b": "3/8",
+#         "option_c": "1/8",
+#         "option_d": "1/4",
+#         "correct": "B"
+#     },
+#     {
+#         "question": "If 12 men complete a work in 15 days, how many men are needed to complete it in 10 days?",
+#         "option_a": "15",
+#         "option_b": "18",
+#         "option_c": "20",
+#         "option_d": "22",
+#         "correct": "B"
+#     },
+#     {
+#         "question": "The headquarters of the International Monetary Fund (IMF) is located in:",
+#         "option_a": "Geneva",
+#         "option_b": "Washington D.C.",
+#         "option_c": "New York",
+#         "option_d": "London",
+#         "correct": "B"
+#     },
+#     {
+#         "question": "Choose the word that best completes the sentence: The professor's explanation was so ___ that everyone understood the complex theory.",
+#         "option_a": "Ambiguous",
+#         "option_b": "Lucid",
+#         "option_c": "Obscure",
+#         "option_d": "Vague",
+#         "correct": "B"
+#     },
+#     {
+#         "question": "GST in India was implemented in which year?",
+#         "option_a": "2015",
+#         "option_b": "2016",
+#         "option_c": "2017",
+#         "option_d": "2018",
+#         "correct": "C"
+#     },
+#     {
+#         "question": "Which international group will be hosted by India in 2026 with the theme related to resilience and cooperation?",
+#         "option_a": "G7",
+#         "option_b": "BRICS",
+#         "option_c": "ASEAN",
+#         "option_d": "OECD",
+#         "correct": "B"
+#     },
+#     {
+#         "question": "India upgraded its relations with which European country to a 'Special Global Strategic Partnership'?",
+#         "option_a": "Germany",
+#         "option_b": "France",
+#         "option_c": "Italy",
+#         "option_d": "Spain",
+#         "correct": "B"
+#     },
+#     {
+#         "question": "Which sector is receiving major policy focus under India’s Semiconductor Mission?",
+#         "option_a": "Textile manufacturing",
+#         "option_b": "Chip manufacturing",
+#         "option_c": "Automobile production",
+#         "option_d": "Aerospace engineering",
+#         "correct": "B"
+#     },
+#     {
+#         "question": "Who won the ICC Men's Cricket World Cup 2023?",
+#         "option_a": "India",
+#         "option_b": "England",
+#         "option_c": "Australia",
+#         "option_d": "New Zealand",
+#         "correct": "C"
+#     },
+
+# ]
 # for q in questions:
 #     Question.objects.create(
 #         question=q["question"],
@@ -510,5 +514,3 @@ def user_logout(request):
 #         option_d=q["option_d"],
 #         correct=q["correct"]
 #     )
-    
-    

@@ -1,32 +1,30 @@
-//////////////////////////////
+////////////////////////////////////////////////////
 // GLOBAL FLAGS
-//////////////////////////////
+////////////////////////////////////////////////////
 let examSubmitted = false;
 let cheatCount = 0;
 let hiddenTime = null;
 
-//////////////////////////////
-// PAGE CHECK
-//////////////////////////////
+////////////////////////////////////////////////////
+// PAGE DETECTORS
+////////////////////////////////////////////////////
 function isExamPage() {
     return document.getElementById("timer") !== null;
 }
 
-//////////////////////////////
-// INIT
-//////////////////////////////
+function isVerifyPage() {
+    return document.getElementById("otp-input") !== null;
+}
+
+////////////////////////////////////////////////////
+// INIT (SAFE FOR ALL PAGES)
+////////////////////////////////////////////////////
 window.onload = function () {
 
-    // Restore answers (safe for all pages)
-    document.querySelectorAll("input[type=radio]").forEach(input => {
-        let saved = localStorage.getItem(input.name);
-        if (saved === input.value) {
-            input.checked = true;
-            input.closest(".option-card")?.classList.add("option-selected");
-        }
-    });
+    console.log("JS LOADED ✅");
 
-    // Run ONLY on exam page
+    restoreAnswers();
+
     if (isExamPage()) {
         startTimer();
         enableCheatDetection();
@@ -34,25 +32,58 @@ window.onload = function () {
     }
 };
 
-//////////////////////////////
-// OPTION SELECT
-//////////////////////////////
+////////////////////////////////////////////////////
+// RESTORE ANSWERS (SAFE)
+////////////////////////////////////////////////////
+function restoreAnswers() {
+
+    document.querySelectorAll("input[type=radio]").forEach(input => {
+
+        let saved = localStorage.getItem(input.name);
+
+        if (saved === input.value) {
+
+            input.checked = true;
+
+            let parent = input.closest(".option-card");
+            if (parent) {
+                parent.classList.add("option-selected");
+            }
+        }
+    });
+}
+
+////////////////////////////////////////////////////
+// OPTION SELECT (FIXED)
+////////////////////////////////////////////////////
 function selectOption(element, questionId, optionValue) {
 
-    let options = document.querySelectorAll(`[onclick*="${questionId}"]`);
+    let options = document.querySelectorAll(`[data-question="${questionId}"]`);
     options.forEach(opt => opt.classList.remove("option-selected"));
 
     element.classList.add("option-selected");
 
-    let radio = element.querySelector("input");
-    radio.checked = true;
+    let radio = element.querySelector("input[type='radio']");
+    if (radio) {
+        radio.checked = true;
+        radio.dispatchEvent(new Event("change"));
+    }
 
     localStorage.setItem(questionId, optionValue);
 }
 
-//////////////////////////////
-// TIMER (PERSISTENT)
-//////////////////////////////
+////////////////////////////////////////////////////
+// SAVE ANSWERS
+////////////////////////////////////////////////////
+document.addEventListener("change", function (e) {
+    if (e.target.type === "radio") {
+        localStorage.setItem(e.target.name, e.target.value);
+    }
+});
+
+////////////////////////////////////////////////////
+// TIMER (SAFE)
+////////////////////////////////////////////////////
 function startTimer() {
 
     if (!localStorage.getItem("time")) {
@@ -70,6 +101,7 @@ function startTimer() {
 
         let minutes = Math.floor(totalTime / 60);
         let seconds = totalTime % 60;
+
         seconds = seconds < 10 ? "0" + seconds : seconds;
 
         let timer = document.getElementById("timer");
@@ -89,32 +121,32 @@ function startTimer() {
     }, 1000);
 }
 
-//////////////////////////////
-// SUBMIT EXAM
-//////////////////////////////
+////////////////////////////////////////////////////
+// SUBMIT EXAM (SAFE)
+////////////////////////////////////////////////////
 function submitExam() {
+
     if (examSubmitted) return;
 
     examSubmitted = true;
+
     disableCheatDetection();
-    localStorage.clear();
+
+    localStorage.removeItem("time");
 
     let form = document.querySelector("form");
-    if (form) form.submit();
+
+    if (!form) {
+        console.error("❌ Form not found");
+        return;
+    }
+
+    form.submit();
 }
 
-//////////////////////////////
-// SAVE ANSWERS
-//////////////////////////////
-document.addEventListener("change", function (e) {
-    if (e.target.type === "radio") {
-        localStorage.setItem(e.target.name, e.target.value);
-    }
-});
-
-//////////////////////////////
-// ENABLE CHEAT DETECTION
-//////////////////////////////
+////////////////////////////////////////////////////
+// CHEAT DETECTION
+////////////////////////////////////////////////////
 function enableCheatDetection() {
 
     document.addEventListener("visibilitychange", visibilityHandler);
@@ -125,9 +157,6 @@ function enableCheatDetection() {
     window.addEventListener("blur", blurHandler);
 }
 
-//////////////////////////////
-// DISABLE CHEAT DETECTION
-//////////////////////////////
 function disableCheatDetection() {
 
     document.removeEventListener("visibilitychange", visibilityHandler);
@@ -138,11 +167,9 @@ function disableCheatDetection() {
     window.removeEventListener("blur", blurHandler);
 }
 
-//////////////////////////////
+////////////////////////////////////////////////////
 // CHEAT HANDLERS
-//////////////////////////////
-
-// Tab switch detection
+////////////////////////////////////////////////////
 function visibilityHandler() {
 
     if (examSubmitted) return;
@@ -158,72 +185,70 @@ function visibilityHandler() {
     }
 }
 
-// Window blur (strong detection)
 function blurHandler() {
     if (!examSubmitted) {
         logCheat("Window Focus Lost");
     }
 }
 
-// Right click block
 function rightClickHandler(e) {
     if (examSubmitted) return;
     e.preventDefault();
     logCheat("Right Click");
 }
 
-// Copy block
 function copyHandler(e) {
     if (examSubmitted) return;
     e.preventDefault();
 }
 
-// Paste block
 function pasteHandler(e) {
     if (examSubmitted) return;
     e.preventDefault();
 }
 
-// Refresh / close warning
 function refreshHandler(e) {
     if (!examSubmitted) {
         e.preventDefault();
-        e.returnValue = "Are you sure you want to leave?";
+        e.returnValue = "Are you sure?";
         logCheat("Page Refresh");
     }
 }
 
-
-//////////////////////////////
-// GET CSRF TOKEN FROM COOKIE
-//////////////////////////////
+////////////////////////////////////////////////////
+// CSRF TOKEN
+////////////////////////////////////////////////////
 function getCSRFToken() {
+
     let cookieValue = null;
-    if (document.cookie && document.cookie !== '') {
+
+    if (document.cookie) {
         document.cookie.split(';').forEach(cookie => {
+
             let c = cookie.trim();
+
             if (c.startsWith('csrftoken=')) {
-                cookieValue = decodeURIComponent(c.substring('csrftoken='.length));
+                cookieValue = decodeURIComponent(c.substring(10));
             }
         });
     }
+
     return cookieValue;
 }
 
-
-//////////////////////////////
-// LOG CHEATING EVENT
-//////////////////////////////
+////////////////////////////////////////////////////
+// LOG CHEAT
+////////////////////////////////////////////////////
 function logCheat(eventName) {
 
     if (examSubmitted) return;
 
-    const csrftoken = getCSRFToken();  // ✅ Get CSRF token from cookie
+    const csrftoken = getCSRFToken();
 
     fetch("/cheat/", {
         method: "POST",
         headers: {
-            "X-CSRFToken": csrftoken,                  // Use cookie token
+            "X-CSRFToken": csrftoken,
             "Content-Type": "application/x-www-form-urlencoded"
         },
         body: new URLSearchParams({
@@ -236,36 +261,44 @@ function logCheat(eventName) {
         cheatCount = data.count;
 
         let warning = document.getElementById("cheat-warning");
+
         if (warning) {
             warning.style.display = "block";
-            warning.innerHTML = `⚠️ Warning: ${cheatCount} / 2 cheating attempts`;
+            warning.innerHTML = `⚠️ Warning: ${cheatCount} / 2`;
         }
 
         if (cheatCount >= 2) {
-            alert("Cheating limit exceeded! Exam submitted.");
+            alert("❌ Cheating detected! Submitting...");
             submitExam();
         }
+
     })
-    .catch(err => console.error("Error logging cheat:", err));
+    .catch(err => console.error("Cheat log error:", err));
 }
 
-
-
-//////////////////////////////
-// SECURITY CONTROLS (FULLSCREEN + BACK BLOCK)
-//////////////////////////////
+////////////////////////////////////////////////////
+// SECURITY CONTROLS (SAFE VERSION)
+////////////////////////////////////////////////////
 function enableSecurityControls() {
 
-    // Fullscreen lock
-    let elem = document.documentElement;
-    if (elem.requestFullscreen) {
-        elem.requestFullscreen();
+    // Fullscreen ONLY after click (safe)
+    document.addEventListener("click", enableFSOnce);
+    
+    function enableFSOnce() {
+        let elem = document.documentElement;
+
+        if (elem.requestFullscreen) {
+            elem.requestFullscreen().catch(() => {});
+        }
+
+        document.removeEventListener("click", enableFSOnce);
     }
 
     // Exit fullscreen detection
     document.addEventListener("fullscreenchange", function () {
+
         if (!document.fullscreenElement && !examSubmitted) {
-            alert("You exited fullscreen! Exam submitted.");
+            alert("Exited fullscreen! Exam submitted.");
             submitExam();
         }
     });
@@ -276,5 +309,3 @@ function enableSecurityControls() {
         history.go(1);
     };
 }
-
-

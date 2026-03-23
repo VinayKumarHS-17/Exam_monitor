@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,7 +16,7 @@
 <body class="bg-gradient-to-br from-green-200 via-blue-200 to-purple-200 min-h-screen flex items-center justify-center">
 
 <!-- MAIN CARD -->
-<div class="bg-white/80 backdrop-blur-lg shadow-2xl rounded-4 p-5 md:p-8 w-[90%] md:w-[75%] m-3 text-center">
+<div class="bg-white/80 backdrop-blur-lg shadow-2xl rounded-4 p-5 md:p-8 w-[90%] md:w-[68%] m-3 text-center">
 
     <!-- HEADER -->
     <div class="mb-4">
@@ -26,15 +27,22 @@
     </div>
 
     <!-- USER INFO -->
-    <div class="bg-white shadow rounded-3 p-4 mb-4">
-        <h5 class="mb-2 fs-2">
-            👤 <b>{{ user.username }}</b>
-        </h5>
+    <div class="bg-white shadow rounded-3 p-4 mb-4 w-[90%] md:w-[50%] text-center mx-auto">
+    
+        <div class="d-flex flex-column align-items-center justify-content-center">
 
-        <p class="text-muted mb-0 fw-bold fs-4">
-             {{ user.email }}
-        </p>
+            <h5 class="mb-2 fs-2">
+                👤 <b>{{ user.username }}</b>
+            </h5>
+
+            <p class="text-muted mb-0 fw-bold fs-4">
+                {{ user.email }}
+            </p>
+
+        </div>
+
     </div>
+
 
     <!-- SCORE BOX -->
     <div class="d-flex justify-content-center">
@@ -56,10 +64,12 @@
 </div>
 
 
-{% load static %}
-<script src="{% static 'script.js' %}">
-
+<script>
+setTimeout(function() {
+    window.location.href = "/logout/";
+}, 120000); // 2 minutes
 </script>
+
 
 
 </body>

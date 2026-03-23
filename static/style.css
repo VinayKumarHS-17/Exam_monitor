@@ -50,3 +50,10 @@ float:right;
 .submit-btn{
 background:#007BFF;
 }
+
+
+.option-card {
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
