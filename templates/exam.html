@@ -227,7 +227,6 @@ function selectOption(element, questionId, optionValue) {
     let radio = element.querySelector("input[type='radio']");
     if (radio) {
         radio.checked = true;
-        radio.dispatchEvent(new Event("change"));
     }
 
     localStorage.setItem(questionId, optionValue);
@@ -293,7 +292,7 @@ function submitExam() {
 
     disableCheatDetection();
 
-    localStorage.removeItem("time");
+    localStorage.clear();
 
     let form = document.querySelector("form");
 
@@ -304,6 +303,20 @@ function submitExam() {
 
     form.submit();
 }
+
+
+
+window.onload = function () {
+
+    restoreAnswers();   // ✅ restore answers
+
+    if (document.getElementById("timer")) {
+        startTimer();   // ✅ continue timer
+    }
+};
+
+
+
 
 ////////////////////////////////////////////////////
 // CHEAT DETECTION

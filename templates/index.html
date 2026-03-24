@@ -8,6 +8,47 @@
 
 <title>Exam Monitoring System</title>
 
+
+<style>
+
+/* CONTAINER (center small like logo) */
+.cloud-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+/* CLOUD STYLE (SMALL + CLEAN) */
+.aptitude-cloud {
+    position: relative;
+    padding: 12px 35px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: white;
+    
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+
+    border-radius: 50px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+
+    animation: float 2.5s ease-in-out infinite;
+}
+
+
+/* FLOAT EFFECT (like candy crush) */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-.8rem); }
+    100% { transform: translateY(0px); }
+}
+
+</style>
+
+
+
+
+
+
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 
@@ -20,9 +61,11 @@
 
 <div class="container">
 
+
 <a class="navbar-brand fw-bold text-primary text-xl fs-3" href="/">
 Exam Monitor
 </a>
+
 
 <div class="ms-auto flex gap-2">
 
@@ -39,6 +82,16 @@ SIGNUP
 </div>
 
 </nav>
+
+
+<!-- CLOUD LOGO -->
+<div class="cloud-container sticky-top">
+    <div class="aptitude-cloud">
+        APTITUDE EDGE
+    </div>
+</div>
+
+
 
 <!-- 🎯 HERO SECTION -->
 <div class="container text-center py-5">
@@ -66,56 +119,56 @@ Create Account
 </div>
 
 <!-- 💎 FEATURES -->
-<div class="container py-5">
+<div class="container py-1 mt-0">
 
-<div class="row g-4 text-center">
+    <div class="row g-4 text-center">
 
-<!-- Feature 1 -->
-<div class="col-md-4">
-<div class="bg-white/70 backdrop-blur p-5 rounded-4 shadow hover:shadow-xl transition">
+    <!-- Feature 1 -->
+    <div class="col-md-4">
+        <div class="bg-white/70 backdrop-blur p-5 rounded-4 shadow hover:shadow-xl transition">
 
-<div class="text-4xl mb-3">🔒</div>
+            <div class="text-4xl mb-3">🔒</div>
 
-<h5 class="fw-bold text-lg">Secure Exams</h5>
+            <h5 class="fw-bold text-lg">Secure Exams</h5>
 
-<p class="text-gray-600">
-Prevents tab switching, copy-paste, and cheating.
-</p>
+            <p class="text-gray-600">
+            Prevents tab switching, copy-paste, and cheating.
+            </p>
 
-</div>
-</div>
+        </div>
+    </div>
 
-<!-- Feature 2 -->
-<div class="col-md-4">
-<div class="bg-white/70 backdrop-blur p-5 rounded-4 shadow hover:shadow-xl transition">
+    <!-- Feature 2 -->
+    <div class="col-md-4">
+    <div class="bg-white/70 backdrop-blur p-5 rounded-4 shadow hover:shadow-xl transition">
 
-<div class="text-4xl mb-3">📡</div>
+    <div class="text-4xl mb-3">📡</div>
 
-<h5 class="fw-bold text-lg">Real-Time Monitoring</h5>
+    <h5 class="fw-bold text-lg">Real-Time Monitoring</h5>
 
-<p class="text-gray-600">
-Track student behavior and suspicious activities live.
-</p>
+    <p class="text-gray-600">
+    Track student behavior and suspicious activities live.
+    </p>
 
-</div>
-</div>
+    </div>
+    </div>
 
-<!-- Feature 3 -->
-<div class="col-md-4">
-<div class="bg-white/70 backdrop-blur p-5 rounded-4 shadow hover:shadow-xl transition">
+    <!-- Feature 3 -->
+    <div class="col-md-4">
+    <div class="bg-white/70 backdrop-blur p-5 rounded-4 shadow hover:shadow-xl transition">
 
-<div class="text-4xl mb-3">⚡</div>
+    <div class="text-4xl mb-3">⚡</div>
 
-<h5 class="fw-bold text-lg">Instant Results</h5>
+    <h5 class="fw-bold text-lg">Instant Results</h5>
 
-<p class="text-gray-600">
-Auto evaluation with real-time score display.
-</p>
+    <p class="text-gray-600">
+    Auto evaluation with real-time score display.
+    </p>
 
-</div>
-</div>
+    </div>
+    </div>
 
-</div>
+    </div>
 
 </div>
 

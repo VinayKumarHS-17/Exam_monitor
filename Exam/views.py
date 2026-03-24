@@ -28,6 +28,7 @@ def home(request):
 def rules(request):
     if request.method == "POST":
         request.session["rules_seen"] = True
+        request.session["exam_started"] = True
         return redirect("exam")
     return render(request, "rules.html")
 
@@ -248,6 +249,8 @@ def user_login(request):
             [user.email],
             fail_silently=False,
         )
+        
+        request.session["exam_started"] = False
 
         return redirect("verify", id=user.id)
 
@@ -318,7 +321,7 @@ def submit(request):
         )
 
         # ✅ CLEAR SESSION QUESTIONS
-        request.session.pop("questions", None)
+        request.session.flush()
 
         return render(request, "result.html", {
             "score": score,

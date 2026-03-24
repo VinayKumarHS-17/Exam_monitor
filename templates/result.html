@@ -65,9 +65,13 @@
 
 
 <script>
-setTimeout(function() {
-    window.location.href = "/logout/";
-}, 120000); // 2 minutes
+    // clear timer
+    localStorage.removeItem("time");
+
+    // auto logout after 2 min
+    setTimeout(function () {
+        window.location.href = "/logout/";
+    }, 120000); // 2 mins
 </script>
 
 
